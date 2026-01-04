@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="{% static 'bt5/bootstrap.min.css' %}" />
+    <script src="{% static 'bt5/bootstrap.bundle.min.js' %}"></script>
+
+    <style>
+      /* ================= PRODUCT CARD ================= */
+      .product-card {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+        height: 100%;
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      /* ================= CATEGORY TABS ================= */
+      #categoryTabs {
+        border-bottom: none;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      @media (max-width: 768px) {
+        #categoryTabs {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          justify-content: flex-start;
+        }
+      }
+
+      #categoryTabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      #categoryTabs .nav-link {
+        border-radius: 30px;
+        border: 1px solid #2185c7;
+        color: #2185c7;
+        padding: 8px 18px;
+        white-space: nowrap;
+      }
+
+      #categoryTabs .nav-link.active {
+        background: #2185c7;
+        color: #fff;
+        border-color: transparent;
+      }
+
+      /* 🔥 FIX اصلی اینجاست */
+      .tab-content {
+        width: 100%;
+      }
+
+      .tab-pane {
+        width: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    {% include 'myapp/nav - EN.html' %}
+
+    <div class="container py-5">
+      <h2 class="text-primary text-center mb-4">Products</h2>
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs" id="categoryTabs" role="tablist">
+        {% for category in categories %}
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link {% if forloop.first %}active{% endif %}"
+            data-bs-toggle="tab"
+            data-bs-target="#cat-{{ category.id }}"
+            type="button"
+            role="tab"
+          >
+            {{ category.name }}
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <!-- Tab content -->
+      <div class="tab-content">
+        {% for category in categories %}
+        <div
+          class="tab-pane fade {% if forloop.first %}show active{% endif %}"
+          id="cat-{{ category.id }}"
+          role="tabpanel"
+        >
+          <div class="row g-4">
+            {% for product in category.products.all %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <div class="card product-card">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" />
+                {% endif %}
+                <div class="card-body text-center">
+                  <h5>{{ product.name }}</h5>
+                  <p class="text-muted">{{ product.price }} $</p>
+                </div>
+              </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-primary">No products in this category</p>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% include 'myapp/footer - EN.html' %}
+  </body>
+</html>

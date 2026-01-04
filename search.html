@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>نتایج جستجو</title>
+
+    <link rel="icon" href="{% static 'images/favicon.png' %}" />
+    <link rel="stylesheet" href="{% static 'bt5/bootstrap.rtl.min.css' %}" />
+    <script src="{% static 'bt5/bootstrap.bundle.min.js' %}"></script>
+
+    <style>
+      /* === FORCE BOOTSTRAP GRID FIX === */
+      .container {
+        display: block !important;
+      }
+
+      .row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+      }
+
+      [class^="col-"] {
+        float: none !important;
+      }
+
+      body {
+        background: #f8f9fa;
+      }
+
+      .product-card img {
+        height: 180px;
+        object-fit: cover;
+      }
+
+      .btn-custom {
+        display: block;
+        text-align: center;
+        border: 1px solid #2185c7;
+        color: #2185c7;
+        padding: 8px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .btn-custom:hover {
+        background: #2185c7;
+        color: #fff;
+      }
+
+      /* فقط جهت RTL */
+      body {
+        direction: rtl;
+        overflow-x: hidden;
+      }
+    </style>
+  </head>
+
+  <body>
+    {% include 'myapp/nav.html' %}
+
+    <!-- CONTENT -->
+    <div class="container py-5">
+      <h4 class="mb-4 text-primary">نتایج جستجو برای: "{{ query }}"</h4>
+
+      <div class="row g-4">
+        {% if products %} {% for product in products %}
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card product-card h-100 shadow-sm">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="card-img-top" />
+            {% endif %}
+
+            <div class="card-body text-center">
+              <h6 class="card-title">{{ product.name }}</h6>
+              <p class="text-muted">{{ product.price }} تومان</p>
+            </div>
+
+            <div class="p-3">
+              <a
+                href="{% url 'product_detail' product.id %}"
+                class="btn-custom"
+              >
+                توضیحات محصول
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endfor %} {% else %}
+        <p class="text-primary">محصولی پیدا نشد</p>
+        {% endif %}
+      </div>
+    </div>
+    <div id="footer">{% include 'myapp/footer.html' %}</div>
+  </body>
+</html>

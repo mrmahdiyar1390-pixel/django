@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>قوانین و مقررات</title>
+
+    <link rel="icon" href="{% static 'images/favicon.png' %}">
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="{% static 'bt5/bootstrap.min.css' %}">
+    <script src="{% static 'bt5/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- Font -->
+    <link rel="stylesheet" href="{% static 'font/all.css' %}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1d6fa5, #4aa3df);
+            font-family: "Vazirmatn", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container */
+        .rules-container {
+            width: 100%;
+            max-width: 900px;
+            padding: 40px 20px;
+        }
+
+        /* Title */
+        h2 {
+            text-align: center;
+            color: #fff;
+            font-weight: 800;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 90px;
+            height: 4px;
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        /* Card */
+        .card {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: none;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+            overflow: hidden;
+            transition: transform .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Header */
+        .card-header {
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+
+        .card-header .btn {
+            width: 100%;
+            text-align: right;
+            padding: 18px 22px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #1d6fa5;
+            position: relative;
+        }
+
+        /* Icon */
+        .card-header .btn::after {
+            content: "+";
+            position: absolute;
+            left: 22px;
+            font-size: 22px;
+            transition: .3s;
+        }
+
+        .card-header .btn:not(.collapsed)::after {
+            content: "−";
+        }
+
+        /* Body */
+        .card-body {
+            background: #f8fafc;
+            padding: 22px;
+            color: #444;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        /* Mobile */
+        @media (max-width: 576px) {
+            h2 {
+                font-size: 22px;
+            }
+            .card-header .btn {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="rules-container">
+
+    <h2>قوانین و مقررات</h2>
+
+    <div class="accordion" id="accordion">
+
+        <div class="card">
+            <div class="card-header">
+                <a class="btn" data-bs-toggle="collapse" href="#rule1">
+                    قانون 1
+                </a>
+            </div>
+            <div id="rule1" class="collapse show" data-bs-parent="#accordion">
+                <div class="card-body">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem fugiat non eaque accusamus? Doloremque cum voluptatum aut illo quaerat pariatur obcaecati corporis consequuntur velit laborum est unde, voluptatem, rem eius?
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <a class="btn collapsed" data-bs-toggle="collapse" href="#rule2">
+                    قانون 2
+                </a>
+            </div>
+            <div id="rule2" class="collapse" data-bs-parent="#accordion">
+                <div class="card-body">
+                   Lorem ipsum, dolor sit amet consectetur adipisicing elit. Dolorum distinctio fuga unde temporibus maiores neque modi possimus quo ab illum sed, laborum earum soluta ad sequi nemo impedit minima itaque.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <a class="btn collapsed" data-bs-toggle="collapse" href="#rule3">
+                    قانون 3
+                </a>
+            </div>
+            <div id="rule3" class="collapse" data-bs-parent="#accordion">
+                <div class="card-body">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam a laborum maiores magnam. Itaque, magni molestias. Nam nobis at, nihil quia dolores sequi perferendis, dignissimos facilis repellat tempora natus eum.
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Questions</title>
+
+    <link rel="icon" href="{% static 'images/favicon.png' %}">
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="{% static 'bt5/bootstrap.min.css' %}">
+    <script src="{% static 'bt5/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- Font -->
+    <link rel="stylesheet" href="{% static 'font/all.css' %}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2185c7, #46abee);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        /* Main Container */
+        .faq-container {
+            width: 100%;
+            max-width: 800px;
+            padding: 40px 20px;
+        }
+
+        /* Title */
+        h2 {
+            text-align: center;
+            color: #fff;
+            font-weight: 800;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        /* Accordion Card */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: none;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: transform .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Header */
+        .card-header {
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+
+        .card-header .btn {
+            width: 100%;
+            text-align: right;
+            padding: 18px 20px;
+            font-weight: 600;
+            color: #2185c7;
+            position: relative;
+        }
+
+        /* Icon */
+        .card-header .btn::after {
+            content: "+";
+            position: absolute;
+            left: 20px;
+            font-size: 22px;
+            transition: transform .3s;
+        }
+
+        .card-header .btn:not(.collapsed)::after {
+            content: "−";
+            transform: rotate(180deg);
+        }
+
+        /* Body */
+        .card-body {
+            padding: 20px;
+            color: #444;
+            line-height: 1.9;
+            background: #f9fbfd;
+        }
+
+        /* Mobile */
+        @media (max-width: 576px) {
+            h2 {
+                font-size: 22px;
+            }
+
+            .card-header .btn {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="faq-container">
+
+    <h2>Questions</h2>
+
+    <div class="accordion" id="accordion">
+
+        <!-- Question 1 -->
+        <div class="card">
+            <div class="card-header">
+                <a class="btn" data-bs-toggle="collapse" href="#q1">
+                    Question 1
+                </a>
+            </div>
+            <div id="q1" class="collapse show" data-bs-parent="#accordion">
+                <div class="card-body">
+                   Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae natus ipsa expedita cupiditate corrupti ea et, odio doloremque quis nesciunt eius rerum, architecto tenetur, vel molestiae cumque! Earum, sequi itaque.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="card">
+            <div class="card-header">
+                <a class="btn collapsed" data-bs-toggle="collapse" href="#q2">
+                 Question 2
+                </a>
+            </div>
+            <div id="q2" class="collapse" data-bs-parent="#accordion">
+                <div class="card-body">
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem, quia! Dignissimos, eos quas. Sed voluptates doloribus iste, debitis ipsa ducimus eum et error omnis tenetur totam delectus beatae velit placeat!
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="card">
+            <div class="card-header">
+                <a class="btn collapsed" data-bs-toggle="collapse" href="#q3">
+                    Questions 3
+                </a>
+            </div>
+            <div id="q3" class="collapse" data-bs-parent="#accordion">
+                <div class="card-body">
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo aspernatur voluptatem fugiat velit facere rem quidem minus, harum commodi quasi itaque totam consequatur necessitatibus quae obcaecati error molestias cumque suscipit.
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="{% static 'bt5/bootstrap.min.css' %}" />
+    <script src="{% static 'bt5/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- Font -->
+    <link rel="stylesheet" href="{% static 'font/all.css' %}" />
+
+    <style>
+      /* ================= PRODUCT CARD ================= */
+      .product-card {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        transition: all 0.35s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        transition: transform 0.45s ease;
+      }
+
+      .product-card:hover img {
+        transform: scale(1.08);
+      }
+
+      /* BUTTON */
+      .btn-custom {
+        display: block;
+        text-align: center;
+        border-radius: 30px;
+        padding: 8px 18px;
+        border: 1px solid #2185c7;
+        color: #2185c7;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-custom span {
+        position: relative;
+        z-index: 2;
+      }
+
+      .btn-custom::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #2185c7;
+        transform: translateY(-100%);
+        transition: 0.3s;
+        z-index: 1;
+      }
+
+      .btn-custom:hover::before {
+        transform: translateY(0);
+      }
+
+      .btn-custom:hover span {
+        color: #fff;
+      }
+
+      /* ================= CATEGORY TABS ================= */
+      #categoryTabs {
+        border-bottom: none;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      @media (max-width: 768px) {
+        #categoryTabs {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          justify-content: flex-start;
+        }
+      }
+
+      #categoryTabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      #categoryTabs .nav-link {
+        border-radius: 30px;
+        border: 1px solid #2185c7;
+        color: #2185c7;
+        padding: 8px 20px;
+        background: #fff;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+      }
+
+      #categoryTabs .nav-link:hover {
+        background: #2185c7;
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      #categoryTabs .nav-link.active {
+        background: linear-gradient(135deg, #2185c7, #1b6fa8);
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 6px 15px rgba(33, 133, 199, 0.35);
+      }
+
+      /* 🔥 FIX TAB CONTENT WIDTH */
+      .tab-content,
+      .tab-pane {
+        width: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    {% include 'myapp/nav - EN.html' %}
+
+    <div class="container py-5">
+      <h2 class="text-primary text-center mb-4">Products</h2>
+
+      <!-- Category Tabs -->
+      <ul class="nav nav-tabs" id="categoryTabs" role="tablist">
+        {% for category in categories %}
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link {% if forloop.first %}active{% endif %}"
+            data-bs-toggle="tab"
+            data-bs-target="#cat-{{ category.id }}"
+            type="button"
+            role="tab"
+          >
+            {{ category.name }}
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        {% for category in categories %}
+        <div
+          class="tab-pane fade {% if forloop.first %}show active{% endif %}"
+          id="cat-{{ category.id }}"
+          role="tabpanel"
+        >
+          <div class="row g-4">
+            {% for product in category.products.all %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+              <div class="card product-card h-100">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" />
+                {% endif %}
+
+                <div class="card-body text-center d-flex flex-column">
+                  <h5 class="card-title">{{ product.name }}</h5>
+                  <p class="card-text text-muted">{{ product.price }} $</p>
+
+                  <!-- ✅ BUTTON FIX -->
+                  <a href="{% url 'product_detailen' product.id %}" class="btn-custom mt-auto">
+                    <span>Description</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {% empty %}
+            <p class="text-center text-primary">No products in this category</p>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% include 'myapp/footer - EN.html' %}
+  </body>
+</html>
